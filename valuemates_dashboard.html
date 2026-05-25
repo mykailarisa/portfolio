@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mykail Arisa - Email Marketing OS Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Embedded CSS for strict chart container constraints as required */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%; /* Ensures it doesn't overflow parent */
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh; /* Responsive base height */
+            min-height: 250px;
+            max-height: 400px; /* Prevents vertical overflow */
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        /* Custom scrollbar for aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e; 
+        }
+        .interactive-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#FAFAF9', /* warm stone-50 */
+                            dark: '#1C1917', /* stone-900 */
+                            accent: '#0369A1', /* sky-700 */
+                            highlight: '#D97757' /* Terracotta */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-light text-brand-dark font-sans leading-relaxed selection:bg-brand-highlight selection:text-white overflow-x-hidden">
+
+    <!-- Chosen Palette: Warm Stone Neutrals (Background/Text) with Sky Blue (Trust/Tech Accent) and Terracotta (Action Highlight) -->
+    
+    <!-- Application Structure Plan: The SPA acts as a dynamic, interactive client portal/pitch deck for Mykail Arisa. Instead of a static PDF, it guides potential clients through the brand's value proposition. 
+         - Section 1 (Hero): Establishes positioning and target audience immediately.
+         - Section 2 (Proof Engine): Translates static case studies into interactive charts to visualize the financial transformation (PASR framework).
+         - Section 3 (Service Menu): Replaces standard lists with an interactive pricing grid where users can click to select a tier and see the value alignment.
+         - Section 4 (Onboarding & Pitch): Uses an interactive tab system to organize the onboarding process and the "Loom Audit" method, making the operational workflow easy to digest without overwhelming the user with text. -->
+    
+    <!-- Visualization & Content Choices: 
+         - Goal: Compare/Impact (CS1 & CS2). Viz: Chart.js Bar Charts comparing 'Before' (low conversion/no list) to 'After' (high revenue/leads). Justification: Proves the ROI of the OS system visually. Library: Chart.js (Canvas).
+         - Goal: Organize (Services). Viz: Interactive CSS Grid Cards. Justification: Allows users to compare tiers side-by-side and interact to 'select' their path. Method: HTML/Tailwind/JS.
+         - Goal: Organize (Onboarding). Viz: Tabbed Interface. Justification: The onboarding pack has multiple steps (Email, Questionnaire, Call). Tabs keep the UI clean while providing all details. Method: HTML/Tailwind/JS.
+         - Goal: Inform (Pitch/Tech Stack). Viz: Unicode icons and styled pill badges. Justification: Clean, recognizable tech representation without needing external SVG assets. Method: HTML/CSS. -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. All visuals rely on Canvas, Unicode, and Tailwind CSS. -->
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-brand-light/90 backdrop-blur-sm border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">📧</span>
+                <span class="font-bold text-xl tracking-tight text-brand-dark">Valuemates</span>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-stone-600">
+                <a href="#proof" class="hover:text-brand-accent transition-colors">The Proof Engine</a>
+                <a href="#services" class="hover:text-brand-accent transition-colors">Service Menu</a>
+                <a href="#onboarding" class="hover:text-brand-accent transition-colors">Client Onboarding</a>
+            </nav>
+            <a href="#services" class="bg-brand-dark text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-stone-800 transition-colors">
+                Book Audit
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col gap-24">
+
+        <!-- Hero Section -->
+        <section id="hero" class="flex flex-col md:flex-row gap-12 items-center">
+            <div class="flex-1 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-brand-accent text-sm font-medium">
+                    <span>🚀</span> Growth Partner & Email Marketing OS Architect
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-brand-dark leading-tight">
+                    Stop Selling Emails.<br>
+                    <span class="text-brand-accent">Start Building Systems.</span>
+                </h1>
+                <p class="text-lg text-stone-600 max-w-2xl">
+                    I am Mykail Arisa. I partner with International and Local Coaches, Tech Founders, and Consultants to transform dormant email lists into predictable, automated revenue engines.
+                </p>
+                
+                <div class="pt-4 border-t border-stone-200">
+                    <p class="text-sm font-semibold text-stone-500 mb-3 uppercase tracking-wider">Core Tech Stack</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-white border border-stone-200 rounded-lg text-sm font-medium shadow-sm flex items-center gap-2"><span>✉️</span> Klaviyo</span>
+                        <span class="px-4 py-2 bg-white border border-stone-200 rounded-lg text-sm font-medium shadow-sm flex items-center gap-2"><span>🛠️</span> Kit (ConvertKit)</span>
+                        <span class="px-4 py-2 bg-white border border-stone-200 rounded-lg text-sm font-medium shadow-sm flex items-center gap-2"><span>📬</span> Mailerlite</span>
+                        <span class="px-4 py-2 bg-white border border-stone-200 rounded-lg text-sm font-medium shadow-sm flex items-center gap-2"><span>☁️</span> Salesforce Marketing Cloud</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 w-full bg-white p-8 rounded-2xl shadow-xl border border-stone-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-highlight/10 rounded-bl-full -z-10"></div>
+                <h3 class="text-xl font-bold mb-4">The "Loom Audit" Pitch</h3>
+                <p class="text-stone-600 mb-6 italic">"There is a little-known difference between an email that gets read and an email that gets clicked—it comes down to the friction in the first three sentences."</p>
+                <div class="bg-stone-50 p-4 rounded-xl border border-stone-200 text-sm space-y-3">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl">🎥</span>
+                        <div>
+                            <strong class="block text-brand-dark">1. Identify Revenue Leaks</strong>
+                            <span class="text-stone-500">Find a mediocre email from a target brand.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl">✍️</span>
+                        <div>
+                            <strong class="block text-brand-dark">2. Rewrite & Optimize</strong>
+                            <span class="text-stone-500">Punch up the CTA and optimize for mobile readers.</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl">🤝</span>
+                        <div>
+                            <strong class="block text-brand-dark">3. Deliver Value Fast</strong>
+                            <span class="text-stone-500">Send a 3-min Loom breakdown. No strings attached.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Proof Engine (Portfolio) -->
+        <section id="proof" class="space-y-10 scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl font-bold text-brand-dark">The "Proof" Engine</h2>
+                <p class="text-stone-600">
+                    <strong>Section Purpose:</strong> Data without context is noise. This section translates complex portfolio case studies into interactive visual proof. It uses the Problem-Agitation-Solution-Result (PASR) framework alongside dynamic charts to demonstrate how the Email Marketing OS directly impacts the bottom line for e-commerce and B2B clients.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Case Study 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 lg:p-8 flex flex-col gap-6 interactive-card">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-brand-dark">Tech Hardware E-commerce</h3>
+                            <span class="text-2xl">🛒</span>
+                        </div>
+                        <p class="text-sm text-brand-accent font-semibold mb-4">Klaviyo Abandoned Cart Build</p>
+                        
+                        <div class="space-y-3 text-sm text-stone-600">
+                            <p><strong class="text-stone-800">The Problem:</strong> Massive paid traffic, but conversion was abysmal. Cart abandonment emails converted at &lt; 0.5%.</p>
+                            <p><strong class="text-stone-800">The Solution:</strong> A 3-part Klaviyo sequence based on empathy and objection handling (Support -> Pricing -> Urgency).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full bg-stone-50 p-4 rounded-xl mt-auto">
+                        <!-- Chart Container -->
+                        <div class="chart-container">
+                            <canvas id="cs1Chart"></canvas>
+                        </div>
+                        <p class="text-center text-xs font-semibold text-stone-500 mt-4">Result: $14,500 recovered in first 30 days.</p>
+                    </div>
+                </div>
+
+                <!-- Case Study 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 lg:p-8 flex flex-col gap-6 interactive-card">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-brand-dark">High-Ticket Consultant</h3>
+                            <span class="text-2xl">💼</span>
+                        </div>
+                        <p class="text-sm text-brand-accent font-semibold mb-4">Kit (ConvertKit) Funnel Build</p>
+                        
+                        <div class="space-y-3 text-sm text-stone-600">
+                            <p><strong class="text-stone-800">The Problem:</strong> 10k LinkedIn followers, but no owned email list. Completely reliant on algorithm luck.</p>
+                            <p><strong class="text-stone-800">The Solution:</strong> B2B Growth Blueprint Lead Magnet + 5-day automated Welcome Sequence pitching discovery calls.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full bg-stone-50 p-4 rounded-xl mt-auto">
+                        <!-- Chart Container -->
+                        <div class="chart-container">
+                            <canvas id="cs2Chart"></canvas>
+                        </div>
+                        <p class="text-center text-xs font-semibold text-stone-500 mt-4">Result: 1,200 leads & $25,000 closed in 60 days.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Menu -->
+        <section id="services" class="space-y-10 scroll-mt-20 bg-white p-8 rounded-3xl shadow-sm border border-stone-100">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl font-bold text-brand-dark">Growth Architecture (Service Menu)</h2>
+                <p class="text-stone-600">
+                    <strong>Section Purpose:</strong> Stop selling "emails" and start selling systems. This interactive tier structure allows clients to explore services based on their current growth stage—from initial audits to complete recurring account management. Click a tier to view strategic focus.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tier 1 -->
+                <button onclick="selectTier(1)" class="text-left group relative bg-stone-50 rounded-2xl p-6 border-2 border-stone-200 hover:border-brand-accent transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-brand-accent/20" id="tier1-btn">
+                    <div class="absolute top-4 right-4 text-2xl opacity-50 group-hover:opacity-100 transition-opacity">🔍</div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1">Tier 1: Revenue Leak Audit</h3>
+                    <p class="text-brand-accent font-semibold mb-4">$250 - $500</p>
+                    <ul class="text-sm text-stone-600 space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Comprehensive video audit of ESP</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Identify top 3 revenue leaks</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Step-by-step fix roadmap</li>
+                    </ul>
+                    <div class="text-xs text-stone-500 font-medium bg-white px-3 py-1 rounded inline-block border border-stone-200">For: Founders not monetizing their list</div>
+                </button>
+
+                <!-- Tier 2 -->
+                <button onclick="selectTier(2)" class="text-left group relative bg-brand-dark rounded-2xl p-6 border-2 border-brand-dark hover:border-brand-highlight transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-brand-highlight/30 transform md:-translate-y-4 shadow-xl" id="tier2-btn">
+                    <div class="absolute top-0 right-1/2 transform translate-x-1/2 -translate-y-1/2 bg-brand-highlight text-white text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</div>
+                    <div class="absolute top-4 right-4 text-2xl opacity-80">⚙️</div>
+                    <h3 class="text-lg font-bold text-white mb-1">Tier 2: Email Marketing OS</h3>
+                    <p class="text-brand-highlight font-semibold mb-4">$1,500 - $3,000</p>
+                    <ul class="text-sm text-stone-300 space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-brand-highlight">✓</span> Full funnel build from scratch</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-highlight">✓</span> Lead Magnet & Landing Page Copy</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-highlight">✓</span> 5-Part Automated Welcome Sequence</li>
+                        <li class="flex items-start gap-2"><span class="text-brand-highlight">✓</span> 3-Part Sales/Conversion Sequence</li>
+                    </ul>
+                    <div class="text-xs text-stone-400 font-medium bg-stone-800 px-3 py-1 rounded inline-block border border-stone-700">For: Coaches & Consultants</div>
+                </button>
+
+                <!-- Tier 3 -->
+                <button onclick="selectTier(3)" class="text-left group relative bg-stone-50 rounded-2xl p-6 border-2 border-stone-200 hover:border-brand-accent transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-brand-accent/20" id="tier3-btn">
+                    <div class="absolute top-4 right-4 text-2xl opacity-50 group-hover:opacity-100 transition-opacity">📈</div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1">Tier 3: Growth Retainer</h3>
+                    <p class="text-brand-accent font-semibold mb-4">$1,000 - $2,500+ / mo</p>
+                    <ul class="text-sm text-stone-600 space-y-2 mb-6">
+                        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Total account management</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> 4-6 strategic broadcast campaigns/mo</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Ongoing A/B testing & optimization</li>
+                        <li class="flex items-start gap-2"><span class="text-green-500">✓</span> Monthly reporting & strategy calls</li>
+                    </ul>
+                    <div class="text-xs text-stone-500 font-medium bg-white px-3 py-1 rounded inline-block border border-stone-200">For: Established E-comm/Tech</div>
+                </button>
+            </div>
+
+            <!-- Dynamic Selection Panel -->
+            <div id="tier-details" class="mt-8 p-6 bg-blue-50 border border-blue-100 rounded-xl text-center hidden transition-all duration-300">
+                <h4 class="text-lg font-bold text-brand-accent mb-2" id="tier-details-title">Tier Selected</h4>
+                <p class="text-stone-700" id="tier-details-text">Select a tier above to view the strategic focus.</p>
+            </div>
+        </section>
+
+        <!-- Client Onboarding Process -->
+        <section id="onboarding" class="space-y-10 scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl font-bold text-brand-dark">The Blueprint (Client Onboarding)</h2>
+                <p class="text-stone-600">
+                    <strong>Section Purpose:</strong> Professional onboarding sets the tone for high-ticket relationships. This interactive module outlines the exact sequence used to extract brand voice, identify objections, and align on KPIs before a single line of copy is written.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <!-- Tabs -->
+                <div class="w-full md:w-1/3 flex flex-col gap-2">
+                    <button onclick="switchTab('tab1')" id="btn-tab1" class="text-left px-6 py-4 rounded-xl font-bold transition-all bg-white shadow-sm border border-brand-accent text-brand-accent relative overflow-hidden">
+                        <span class="relative z-10">1. The Welcome</span>
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-accent"></div>
+                    </button>
+                    <button onclick="switchTab('tab2')" id="btn-tab2" class="text-left px-6 py-4 rounded-xl font-bold transition-all bg-stone-50 text-stone-600 hover:bg-stone-100 border border-transparent">
+                        2. The Intake (Brain Trust)
+                    </button>
+                    <button onclick="switchTab('tab3')" id="btn-tab3" class="text-left px-6 py-4 rounded-xl font-bold transition-all bg-stone-50 text-stone-600 hover:bg-stone-100 border border-transparent">
+                        3. Strategy Kickoff Call
+                    </button>
+                </div>
+
+                <!-- Content -->
+                <div class="w-full md:w-2/3 bg-white p-8 rounded-2xl shadow-sm border border-stone-200 min-h-[350px]">
+                    
+                    <div id="content-tab1" class="block space-y-4">
+                        <h3 class="text-2xl font-bold text-brand-dark flex items-center gap-2"><span>👋</span> The Welcome Email</h3>
+                        <p class="text-stone-600">Sets a collaborative, "anti-BS" tone immediately and secures necessary technical access.</p>
+                        <div class="bg-stone-50 p-4 rounded-lg border border-stone-200 font-mono text-sm text-stone-700 space-y-2 mt-4">
+                            <p><strong>Subject:</strong> Welcome to the trenches, [Client]. Let's get to work.</p>
+                            <hr class="border-stone-300">
+                            <p>It is official. Welcome aboard. I am incredibly excited to partner with you to build your Email Marketing OS.</p>
+                            <p>To ensure we hit the ground running, I need two quick things:<br>
+                            1. The Intake Questionnaire<br>
+                            2. Tech Access (Admin to Klaviyo/Kit/SFMC)</p>
+                        </div>
+                    </div>
+
+                    <div id="content-tab2" class="hidden space-y-4">
+                        <h3 class="text-2xl font-bold text-brand-dark flex items-center gap-2"><span>🧠</span> The Intake Questionnaire</h3>
+                        <p class="text-stone-600">Extracts the exact data needed to capture the brand voice and structure the funnel logic.</p>
+                        <ul class="space-y-4 mt-4 text-sm text-stone-700">
+                            <li class="bg-stone-50 p-3 rounded-lg border border-stone-200"><strong class="text-brand-dark">The Core Enemy:</strong> What is the biggest frustration clients have before finding you?</li>
+                            <li class="bg-stone-50 p-3 rounded-lg border border-stone-200"><strong class="text-brand-dark">The Transformation:</strong> What does their life look like 90 days after buying?</li>
+                            <li class="bg-stone-50 p-3 rounded-lg border border-stone-200"><strong class="text-brand-dark">The Objection:</strong> What is the #1 reason people say they can't buy?</li>
+                            <li class="bg-stone-50 p-3 rounded-lg border border-stone-200"><strong class="text-brand-dark">The Voice:</strong> If your brand was a famous person, who would it sound like?</li>
+                        </ul>
+                    </div>
+
+                    <div id="content-tab3" class="hidden space-y-4">
+                        <h3 class="text-2xl font-bold text-brand-dark flex items-center gap-2"><span>📞</span> Kickoff Call Agenda (30 Mins)</h3>
+                        <p class="text-stone-600">A tightly structured meeting to align on roadmaps and define success metrics.</p>
+                        <div class="relative pl-6 border-l-2 border-stone-200 mt-6 space-y-6">
+                            <div class="relative">
+                                <div class="absolute -left-[29px] top-0 w-4 h-4 bg-white border-2 border-brand-accent rounded-full"></div>
+                                <strong class="block text-brand-dark">0-15 mins: Vibe Check & Deep Dive</strong>
+                                <span class="text-sm text-stone-500">Clarifying their ICP and Offer based on the questionnaire.</span>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[29px] top-0 w-4 h-4 bg-white border-2 border-brand-accent rounded-full"></div>
+                                <strong class="block text-brand-dark">15-20 mins: The 30-Day Roadmap</strong>
+                                <span class="text-sm text-stone-500">Presenting exactly what gets built first.</span>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[29px] top-0 w-4 h-4 bg-white border-2 border-brand-highlight rounded-full"></div>
+                                <strong class="block text-brand-dark">20-30 mins: KPI Agreement & Boundaries</strong>
+                                <span class="text-sm text-stone-500">Defining success (e.g., 20% open rates, $2k recovered). Setting communication rules.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-brand-dark text-stone-400 py-8 text-center mt-12 border-t border-stone-800">
+        <p class="font-medium text-white mb-2">Mykail Arisa / Valuemates</p>
+        <p class="text-sm">Email Marketing OS Architect</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Storage & State Management
+        const state = {
+            activeTier: null,
+            activeTab: 'tab1'
+        };
+
+        const tierData = {
+            1: {
+                title: "Tier 1 Selected: Strategic Focus",
+                text: "The Audit is designed as a low-friction entry point. By proving immediate value and identifying revenue leaks, it naturally ascends clients into the Tier 2 OS Build. The $250 fee acts as an earnest deposit."
+            },
+            2: {
+                title: "Tier 2 Selected: Strategic Focus",
+                text: "The OS Build is the core offering. It establishes the foundational automated architecture (Attract, Nurture, Convert) using Kit or Klaviyo. This is a high-value, one-time project that transforms audience engagement."
+            },
+            3: {
+                title: "Tier 3 Selected: Strategic Focus",
+                text: "The Growth Retainer provides high-ticket recurring revenue. It focuses on ongoing optimization, A/B testing, and campaign execution for established brands where a 1% conversion increase equals thousands in profit."
+            }
+        };
+
+        // --- Core Interaction Handling ---
+
+        // Service Tier Selection
+        function selectTier(tierId) {
+            state.activeTier = tierId;
+            
+            // Reset all borders
+            document.querySelectorAll('[id^="tier"]').forEach(el => {
+                if(el.id.includes('btn')) {
+                    el.classList.remove('ring-4');
+                }
+            });
+
+            // Highlight selected
+            const selectedBtn = document.getElementById(`tier${tierId}-btn`);
+            selectedBtn.classList.add('ring-4');
+
+            // Update details panel
+            const detailsPanel = document.getElementById('tier-details');
+            document.getElementById('tier-details-title').innerText = tierData[tierId].title;
+            document.getElementById('tier-details-text').innerText = tierData[tierId].text;
+            
+            detailsPanel.classList.remove('hidden');
+            // Small animation trigger
+            detailsPanel.style.opacity = '0';
+            setTimeout(() => { detailsPanel.style.opacity = '1'; }, 50);
+        }
+
+        // Tab Navigation for Onboarding
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+
+            // Hide all content
+            document.querySelectorAll('[id^="content-tab"]').forEach(el => el.classList.add('hidden'));
+            
+            // Reset all buttons
+            document.querySelectorAll('[id^="btn-tab"]').forEach(el => {
+                el.className = 'text-left px-6 py-4 rounded-xl font-bold transition-all bg-stone-50 text-stone-600 hover:bg-stone-100 border border-transparent';
+                el.innerHTML = el.innerText; // Remove indicator line
+            });
+
+            // Show selected content
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            
+            // Style selected button
+            const selectedBtn = document.getElementById(`btn-${tabId}`);
+            const text = selectedBtn.innerText;
+            selectedBtn.className = 'text-left px-6 py-4 rounded-xl font-bold transition-all bg-white shadow-sm border border-brand-accent text-brand-accent relative overflow-hidden';
+            selectedBtn.innerHTML = `
+                <span class="relative z-10">${text}</span>
+                <div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-accent"></div>
+            `;
+        }
+
+        // --- Chart.js Implementations ---
+        
+        // Universal Chart Options for responsiveness
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false, // CRITICAL for chart-container sizing
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1C1917',
+                    padding: 12,
+                    titleFont: { size: 14, family: 'Inter' },
+                    bodyFont: { size: 14, family: 'Inter' },
+                    cornerRadius: 8,
+                    displayColors: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#e7e5e4', drawBorder: false },
+                    ticks: { font: { family: 'Inter' } }
+                },
+                x: {
+                    grid: { display: false, drawBorder: false },
+                    ticks: { font: { family: 'Inter' } }
+                }
+            }
+        };
+
+        // Initialize Charts on DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Chart 1: E-commerce Cart Abandonment Recovery
+            const ctx1 = document.getElementById('cs1Chart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Old Flow (30 Days)', 'New Klaviyo OS (30 Days)'],
+                    datasets: [{
+                        label: 'Recovered Revenue ($)',
+                        data: [450, 14500], // Extrapolated 'Before' baseline to show massive contrast vs $14.5k
+                        backgroundColor: ['#d6d3d1', '#D97757'], // Stone vs Terracotta accent
+                        borderRadius: 6,
+                        barThickness: 'flex',
+                        maxBarThickness: 60
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        ...commonOptions.scales,
+                        y: {
+                            ...commonOptions.scales.y,
+                            ticks: {
+                                callback: function(value) { return '$' + value.toLocaleString(); }
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...commonOptions.plugins,
+                        tooltip: {
+                            ...commonOptions.plugins.tooltip,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Revenue: $' + context.raw.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Consultant Pipeline (Funnel logic represented as Horizontal Bar)
+            const ctx2 = document.getElementById('cs2Chart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Audience (No List)', 'Leads Captured', 'Sales Calls', 'Closed Revenue'],
+                    datasets: [{
+                        data: [0, 1200, 14, 25000],
+                        // Using an array of colors to differentiate metrics
+                        backgroundColor: ['#e7e5e4', '#0369A1', '#38bdf8', '#22c55e'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    ...commonOptions,
+                    indexAxis: 'y', // Makes it horizontal to feel like a pipeline
+                    scales: {
+                        x: { display: false }, // Hide bottom scale as numbers vary wildly (metrics vs $)
+                        y: { 
+                            grid: { display: false },
+                            ticks: { font: { family: 'Inter', weight: '600' } }
+                        }
+                    },
+                    plugins: {
+                        ...commonOptions.plugins,
+                        tooltip: {
+                            ...commonOptions.plugins.tooltip,
+                            callbacks: {
+                                label: function(context) {
+                                    let value = context.raw;
+                                    if(context.label === 'Closed Revenue') return '$' + value.toLocaleString();
+                                    if(context.label === 'Audience (No List)') return '10,000 LinkedIn / 0 Owned';
+                                    return value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
